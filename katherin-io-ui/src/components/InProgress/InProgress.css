@@ -1,0 +1,126 @@
+.wip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.wip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 2px dashed var(--ink);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 1.5rem 1.4rem 1.4rem;
+}
+
+/* little "WIP" tab on the corner */
+.wip::before {
+  content: "WIP";
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  background: var(--c);
+  color: var(--ink-fixed);
+  border: var(--line);
+  border-radius: 6px;
+  padding: 0.05rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: rotate(4deg);
+}
+
+.wip h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.tape {
+  align-self: flex-start;
+  margin: 0.4rem 0 0.75rem;
+  background: color-mix(in srgb, var(--c) 55%, transparent);
+  padding: 0.1rem 0.6rem;
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  transform: rotate(-2deg);
+}
+
+.wip-concept {
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+
+/* planning → building → beta → launch */
+.stages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 1.2rem 0 1rem;
+}
+.stages li {
+  position: relative;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--slate);
+  padding-top: 22px;
+}
+.stages li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  z-index: 1;
+}
+.stages li::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -50%;
+  width: 100%;
+  border-top: 2px dashed var(--dash);
+}
+.stages li:first-child::after {
+  display: none;
+}
+.stages li.is-done::before {
+  background: var(--c);
+}
+.stages li.is-done::after {
+  border-top-style: solid;
+  border-color: var(--ink);
+}
+.stages li.is-current {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.wip-status {
+  font-size: 0.92rem;
+  background: var(--cream-2);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+}
+.wip-status b {
+  font-weight: 600;
+}
+
+.wip-stack {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+@media (max-width: 920px) {
+  .wip-grid {
+    grid-template-columns: 1fr;
+  }
+}

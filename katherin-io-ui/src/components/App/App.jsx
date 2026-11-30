@@ -1,52 +1,33 @@
-import * as React from "react";
-import { useState, useEffect } from "react";
-import {
-  MyNavbar,
-  Landing,
-  About,
-  Portfolio,
-  Contact,
-  Footer,
-} from "components";
-import DarkModeToggle from "components/DarkModeToggle/DarkModeToggle";
-import useScrollReveal from "../../hooks/useScrollReveal";
-import "./App.css";
+import React, { useEffect, useState } from "react";
+import Navbar from "components/Navbar/Navbar";
+import Hero from "components/Hero/Hero";
+import Experience from "components/Experience/Experience";
+import Projects from "components/Projects/Projects";
+import InProgress from "components/InProgress/InProgress";
+import Toolbox from "components/Toolbox/Toolbox";
+import Contact from "components/Contact/Contact";
+import Footer from "components/Footer/Footer";
 
 export default function App() {
-  const [dark, setDark] = useState(() => {
-    return localStorage.getItem("theme") === "dark";
-  });
+  const [dark, setDark] = useState(() => localStorage.getItem("theme") === "dark");
 
   useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-theme",
-      dark ? "dark" : "light",
-    );
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     localStorage.setItem("theme", dark ? "dark" : "light");
   }, [dark]);
 
-  useScrollReveal(".reveal");
-
   return (
-    <div className="app">
-      <MyNavbar dark={dark}>
-        <DarkModeToggle dark={dark} onToggle={() => setDark((d) => !d)} />
-      </MyNavbar>
-      <div className="main-content">
-        <div id="home">
-          <Landing />
-        </div>
-        <div id="about">
-          <About />
-        </div>
-        <div id="portfolio">
-          <Portfolio />
-        </div>
-        <div id="contact">
-          <Contact />
-        </div>
-      </div>
+    <>
+      <Navbar dark={dark} onToggleTheme={() => setDark((d) => !d)} />
+      <main id="top">
+        <Hero />
+        <Experience />
+        <Projects />
+        <InProgress />
+        <Toolbox />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

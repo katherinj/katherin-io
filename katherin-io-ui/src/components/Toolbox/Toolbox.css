@@ -1,0 +1,173 @@
+/* ---------- keyboard ---------- */
+.kb {
+  border: var(--line);
+  border-radius: 18px;
+  background: var(--cream-2);
+  padding: 1.5rem;
+  box-shadow: 7px 7px 0 var(--pink);
+}
+
+.screen {
+  background: #1e2a3a;
+  color: #e8f0f8;
+  border: var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  min-height: 4.6rem;
+  box-shadow: inset 0 0 0 4px #2a3a50;
+}
+[data-theme="dark"] .screen {
+  background: #0b111b;
+}
+.screen-prompt {
+  color: #f0a6c0;
+}
+.screen-cmd {
+  color: #fff;
+  font-weight: 700;
+}
+.screen-caret {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: #93bfe8;
+  vertical-align: -2px;
+  margin-left: 3px;
+  animation: pulse 1s steps(1) infinite;
+}
+.screen-out {
+  color: #a7c4e2;
+  margin-top: 0.3rem;
+}
+
+.kb-row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+}
+.kb-row + .kb-row {
+  border-top: 1.5px dashed var(--dash);
+}
+.kb-label {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--slate);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.key {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--c);
+  border: 2px solid var(--ink);
+  border-bottom-width: 6px;
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem 0.35rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s, border-bottom-width 0.08s;
+}
+.key:hover {
+  transform: translateY(-1px);
+}
+.key:active,
+.key.is-pressed {
+  transform: translateY(4px);
+  border-bottom-width: 2px;
+}
+.key.is-on {
+  background: var(--pink);
+  color: var(--ink-fixed);
+}
+.key:focus-visible {
+  outline: 3px solid var(--lav);
+  outline-offset: 2px;
+}
+
+/* ---------- NJIT student ID ---------- */
+.idcard {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  border: var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+  box-shadow: 7px 7px 0 var(--njit);
+}
+.idcard-side {
+  background: var(--njit);
+  border-right: var(--line);
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+}
+.idcard-side small {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+.idcard-big {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.idcard-mascot {
+  font-family: var(--hand);
+  font-size: 1.55rem;
+  line-height: 1;
+  margin: 0.1rem 0 0.35rem;
+}
+.idcard-main {
+  padding: 1.25rem 1.5rem;
+}
+.idcard h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+  color: var(--njit);
+}
+[data-theme="dark"] .idcard h3 {
+  color: #ff6b74;
+}
+.idcard-degree {
+  font-weight: 600;
+}
+.idcard-course {
+  color: var(--slate);
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 920px) {
+  .kb {
+    padding: 1rem;
+  }
+  .kb-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+@media (max-width: 560px) {
+  .idcard {
+    grid-template-columns: 1fr;
+  }
+  .idcard-side {
+    border-right: 0;
+    border-bottom: var(--line);
+  }
+}

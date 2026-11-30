@@ -1,68 +1,139 @@
-.kj-logo-img {
-  display: block;
-  height: 36px;
-  width: auto;
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: var(--line);
 }
 
-[data-theme="dark"] .kj-logo-img {
-  filter: brightness(0) invert(1);
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 64px;
 }
 
-.custom-navbar {
-  background-color: var(--navbar-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 var(--border);
-  padding-top: 12px;
-  padding-bottom: 12px;
-  transition: background-color 0.35s ease;
-}
-
-.navbar-nav .nav-link {
-  display: inline-block !important;
-  position: relative;
-  color: var(--muted);
-  font-family: "DM Sans", sans-serif;
-  font-weight: 500;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.logo {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  border: var(--line);
+  background: var(--lav);
+  display: grid;
+  place-items: center;
   text-decoration: none;
-  transition: color 0.25s ease;
-  padding: 0.4rem 1rem !important;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--ink-fixed);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.2s;
+}
+.logo:hover {
+  transform: rotate(-8deg);
 }
 
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active-link {
-  color: var(--ink);
+.nav-links {
+  margin-left: auto;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+/* wavy pink underline on hover */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3 T30 3 T40 3' fill='none' stroke='%23f0a6c0' stroke-width='2'/%3E%3C/svg%3E")
+    repeat-x;
+  background-size: 20px 6px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.switch {
+  width: 58px;
+  height: 30px;
+  border: var(--line);
+  border-radius: 99px;
+  background: var(--blue-l);
+  position: relative;
+  cursor: pointer;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: var(--line);
+  transition: transform 0.25s, background 0.25s;
+}
+.switch.is-dark::after {
+  transform: translateX(28px);
+  background: var(--lav);
+}
+
+.menu-btn {
+  display: none;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 0.25rem 0.7rem;
   cursor: pointer;
 }
 
-.navbar-nav .nav-link.active-link::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 2px;
-  width: 60%;
-  background-color: var(--accent);
-  border-radius: 2px;
-  transition: all 0.3s ease-in-out;
-}
-
-[data-theme="dark"] .navbar-nav .nav-link.active-link {
-  color: #ffffff;
-}
-
-@media (max-width: 991.98px) {
-  .navbar-nav {
-    text-align: center;
-    padding: 0.5rem 0;
+@media (max-width: 920px) {
+  .menu-btn {
+    display: block;
   }
-  .navbar-nav .nav-link {
-    padding: 0.5rem 1rem !important;
-    text-align: center;
-    margin: 0 auto;
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--cream);
+    border-bottom: var(--line);
+  }
+  .nav-links.is-open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem);
+    border-top: 1px dashed var(--dash);
+  }
+  .nav-links a::after {
+    display: none;
   }
 }

@@ -1,50 +1,71 @@
+/* sits on the page's own blush (light) / navy (dark) background */
 .footer {
-  background-color: var(--ink);
-  color: var(--cream);
-  padding: 2.5rem 2rem 2rem;
+  border-top: var(--line);
+  color: var(--ink);
+  padding: 2.5rem 2rem 2.25rem;
   text-align: center;
-  transition: background-color 0.35s;
 }
 
 .footer-wave {
-  font-size: 0.7rem;
-  letter-spacing: 0.5em;
-  color: var(--cream);
-  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.4rem;
   user-select: none;
+}
+.footer-wave span:nth-child(3n + 1) {
+  color: var(--lav);
+}
+.footer-wave span:nth-child(3n + 2) {
+  color: var(--pink);
+}
+.footer-wave span:nth-child(3n) {
+  color: var(--blue);
 }
 
 .footer-icons {
   display: flex;
   justify-content: center;
-  gap: 1.25rem;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
 }
 
+/* little outlined sticker buttons, like the rest of the site */
 .footer-icons a {
-  color: var(--cream);
-  transition:
-    color 0.2s,
-    transform 0.2s;
-  font-size: 1.2rem;
-  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: var(--ink-fixed);
+  background: var(--c);
+  border: var(--line);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
-
 .footer-icons a:hover {
-  color: var(--cream);
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.footer-icons a:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .footer-copy {
   font-size: 0.8rem;
   letter-spacing: 0.06em;
-  color: var(--cream);
-  margin: 0 0 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .footer-made {
   font-size: 0.72rem;
-  color: var(--cream);
   letter-spacing: 0.04em;
-  margin: 0;
+  color: var(--slate);
+}
+
+.footer-heart {
+  color: var(--pink);
 }
