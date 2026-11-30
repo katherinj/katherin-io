@@ -1,50 +1,13 @@
 .footer {
-  background-color: var(--ink);
-  color: var(--cream);
-  padding: 2.5rem 2rem 2rem;
-  text-align: center;
-  transition: background-color 0.35s;
+  padding: 2rem 0;
+  border-top: var(--line);
 }
-
-.footer-wave {
-  font-size: 0.7rem;
-  letter-spacing: 0.5em;
-  color: var(--cream);
-  margin-bottom: 1.25rem;
-  user-select: none;
-}
-
-.footer-icons {
+.footer-inner {
   display: flex;
-  justify-content: center;
-  gap: 1.25rem;
-  margin-bottom: 1rem;
-}
-
-.footer-icons a {
-  color: var(--cream);
-  transition:
-    color 0.2s,
-    transform 0.2s;
-  font-size: 1.2rem;
-  display: inline-flex;
-}
-
-.footer-icons a:hover {
-  color: var(--cream);
-  transform: translateY(-2px);
-}
-
-.footer-copy {
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  color: var(--cream);
-  margin: 0 0 0.25rem;
-}
-
-.footer-made {
-  font-size: 0.72rem;
-  color: var(--cream);
-  letter-spacing: 0.04em;
-  margin: 0;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--slate);
 }

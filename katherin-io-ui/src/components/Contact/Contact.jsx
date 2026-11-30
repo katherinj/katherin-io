@@ -1,107 +1,96 @@
-import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
+import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { LINKS } from "src/content";
 import "./Contact.css";
 
+const EMAILJS = {
+  service: "service_bi44eqo",
+  template: "template_wslic96",
+  publicKey: "RoCUV7dkt-TDx_Yg1",
+};
+
+const BUTTON_TEXT = {
+  idle: "mail it →",
+  sending: "sending…",
+  sent: "mailed! talk soon ✓",
+  error: "didn't send, try again",
+};
+
 export default function Contact() {
-  const handleFormSubmit = (e) => {
+  const [status, setStatus] = useState("idle");
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    emailjs
-      .sendForm(
-        "service_bi44eqo",
-        "template_wslic96",
-        e.target,
-        "RoCUV7dkt-TDx_Yg1",
-      )
-      .then(
-        (result) => {
-          alert("I received your message! I'll get back to you soon.");
-          e.target.reset();
-        },
-        () => {
-          alert("Something went wrong. Please try again later.");
-        },
-      );
+    const form = e.target;
+    setStatus("sending");
+    emailjs.sendForm(EMAILJS.service, EMAILJS.template, form, EMAILJS.publicKey).then(
+      () => {
+        setStatus("sent");
+        form.reset();
+      },
+      () => setStatus("error"),
+    );
   };
 
   return (
-    <section className="contact-section" id="contact">
-      <Container className="py-5">
-        <div className="text-center mb-5 reveal">
-          <p className="section-eyebrow">Get in Touch</p>
-          <h1 className="page-title mb-3">Let's Connect</h1>
-          <p className="contact-lead">
-            Feel free to reach out via any of the platforms below or send me a
-            message.
-          </p>
-          <div className="d-flex justify-content-center gap-3 mt-3">
-            <a
-              href="https://www.linkedin.com/in/katherin-jimenez-2a7876220/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-link"
-            >
-              <FaLinkedin size={20} />
-            </a>
-            <a
-              href="https://github.com/katherinj"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-link"
-            >
-              <FaGithub size={20} />
-            </a>
-            <a
-              href="mailto:katherinmjimenezp@gmail.com"
-              className="social-icon-link"
-            >
-              <FaEnvelope size={20} />
-            </a>
-          </div>
+    <section className="s contact" id="contact">
+      <div className="wrap">
+        <div className="s-head">
+          <h2>Say hi</h2>
+          <span className="hand">send me a postcard</span>
         </div>
 
-        <Row className="justify-content-center">
-          <Col xs={12} md={7} className="reveal reveal-delay-2">
-            <form onSubmit={handleFormSubmit}>
-              <div className="contact-form-group">
-                <label className="contact-label">Name</label>
-                <input
-                  className="contact-input"
-                  type="text"
-                  name="name"
-                  placeholder="Your name"
-                  required
-                />
+        <div className="postcard">
+          <form className="pc-left" onSubmit={handleSubmit}>
+            <p className="pc-hi">Hi Katherin,</p>
+            <textarea name="message" aria-label="Message" placeholder="I saw your site and…" required />
+            <div className="pc-sig">
+              <label>
+                <input name="name" placeholder="your name" required />
+                <span>from</span>
+              </label>
+              <label>
+                <input name="email" type="email" placeholder="your email" required />
+                <span>reply to</span>
+              </label>
+            </div>
+            <button className="btn primary" type="submit" disabled={status === "sending"}>
+              {BUTTON_TEXT[status]}
+            </button>
+          </form>
+
+          <div className="pc-right">
+            <div className="postmark" aria-hidden="true">
+              NEW YORK
+              <br />
+              NY
+              <br />· {new Date().getFullYear()} ·
+            </div>
+            <div className="stamp" aria-hidden="true">
+              <div>
+                <b>kj</b>
+                <small>FIRST CLASS</small>
               </div>
-              <div className="contact-form-group">
-                <label className="contact-label">Email</label>
-                <input
-                  className="contact-input"
-                  type="email"
-                  name="email"
-                  placeholder="your@email.com"
-                  required
-                />
-              </div>
-              <div className="contact-form-group">
-                <label className="contact-label">Message</label>
-                <textarea
-                  className="contact-textarea"
-                  name="message"
-                  placeholder="What's on your mind?"
-                  required
-                />
-              </div>
-              <div className="text-center mt-2">
-                <button className="contact-submit-btn" type="submit">
-                  Send Message ✦
-                </button>
-              </div>
-            </form>
-          </Col>
-        </Row>
-      </Container>
+            </div>
+            <div className="address">
+              <p>Katherin Jimenez</p>
+              <p>
+                <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+              </p>
+              <p>
+                <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                  linkedin ↗
+                </a>
+              </p>
+              <p>
+                <a href={LINKS.github} target="_blank" rel="noopener noreferrer">
+                  github ↗
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
