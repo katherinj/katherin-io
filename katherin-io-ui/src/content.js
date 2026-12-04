@@ -143,6 +143,9 @@ export const STAGES = ["planning", "building", "beta", "launch"];
 export const IN_PROGRESS = [
   {
     name: "PharmaMind",
+    url: "localhost · pharmamind",
+    image: "/pharmamind.gif",
+    code: "https://github.com/katherinj/MedMind",
     tag: "pharmacy-tech study app",
     color: "pink",
     stage: 1,
@@ -154,6 +157,9 @@ export const IN_PROGRESS = [
   },
   {
     name: "HillTally",
+    url: "localhost · hilltally",
+    image: "/hilltally.gif",
+    code: "https://github.com/katherinj/we-the-people",
     tag: "civic transparency app",
     color: "blue",
     stage: 1,
@@ -165,6 +171,9 @@ export const IN_PROGRESS = [
   },
   {
     name: "Kayve",
+    url: "localhost · kayve",
+    image: "/kayve.gif",
+    code: "https://github.com/katherinj/kayve",
     tag: "AI learning tracker",
     color: "lav",
     stage: 0,
