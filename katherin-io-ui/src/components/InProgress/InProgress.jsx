@@ -29,6 +29,17 @@ export default function InProgress() {
         <div className="wip-grid">
           {IN_PROGRESS.map((p) => (
             <article key={p.name} className="wip" style={{ "--c": `var(--${p.color})` }}>
+              <div className="wip-win">
+                <div className="win-chrome">
+                  <i />
+                  <i />
+                  <i />
+                  <span className="win-url">{p.url}</span>
+                </div>
+                <div className="win-shot">
+                  <img src={p.image} alt={`${p.name} demo`} loading="lazy" />
+                </div>
+              </div>
               <h3>{p.name}</h3>
               <span className="tape">{p.tag}</span>
               <p className="wip-concept">{p.concept}</p>
@@ -36,7 +47,12 @@ export default function InProgress() {
               <p className="wip-status">
                 <b>Where I&rsquo;m at:</b> {p.status}
               </p>
-              <div className="stack-line wip-stack">{p.stack.join(" · ")}</div>
+              <div className="wip-foot">
+                <div className="stack-line">{p.stack.join(" · ")}</div>
+                <a className="chip ghost" href={p.code} target="_blank" rel="noopener noreferrer">
+                  code ↗
+                </a>
+              </div>
             </article>
           ))}
         </div>
