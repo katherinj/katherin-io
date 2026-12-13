@@ -9,7 +9,9 @@ import Contact from "components/Contact/Contact";
 import Footer from "components/Footer/Footer";
 
 export default function App() {
-  const [dark, setDark] = useState(() => localStorage.getItem("theme") === "dark");
+  const [dark, setDark] = useState(
+    () => typeof window !== "undefined" && localStorage.getItem("theme") === "dark"
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");

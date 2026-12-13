@@ -54,7 +54,17 @@ export const EXPERIENCE = [
       "Built automated QA suites in Java with Cucumber/Gherkin, Maven, and Playwright, running in a Harness CI/CD pipeline, turning requirements into readable BDD scenarios and replacing manual regression passes.",
       "Work with engineering and QA to find the slow, manual parts of their workflows and replace them with AI-driven automation.",
     ],
-    stack: ["java17", "springboot", "react", "cucumber", "maven", "playwright", "harness", "mcp", "llms"],
+    stack: [
+      "java17",
+      "springboot",
+      "react",
+      "cucumber",
+      "maven",
+      "playwright",
+      "harness",
+      "mcp",
+      "llms",
+    ],
   },
   {
     company: "Workday",
@@ -120,7 +130,10 @@ export const PROJECTS = [
     description:
       "Paste in any text and D3 lays it out as a word cloud, with each word sized by how often it appears.",
     stack: ["React", "D3"],
-    live: { label: "live", href: "https://katherinj.github.io/DataVisualization/assignment4/" },
+    live: {
+      label: "live",
+      href: "https://katherinj.github.io/DataVisualization/assignment4/",
+    },
     code: "https://github.com/katherinj/DataVisualization/tree/main/assignment4",
     color: "blue",
   },
@@ -145,7 +158,7 @@ export const IN_PROGRESS = [
     name: "PharmaMind",
     url: "localhost · pharmamind",
     image: "/pharmamind.gif",
-    code: "https://github.com/katherinj/MedMind",
+    code: "https://github.com/PharmaMind-rx/PharmaMind",
     tag: "pharmacy-tech study app",
     color: "pink",
     stage: 1,
@@ -159,7 +172,7 @@ export const IN_PROGRESS = [
     name: "HillTally",
     url: "localhost · hilltally",
     image: "/hilltally.gif",
-    code: "https://github.com/katherinj/we-the-people",
+    code: "https://github.com/katherinj/hill-tally",
     tag: "civic transparency app",
     color: "blue",
     stage: 1,
@@ -191,7 +204,10 @@ export const TOOLBOX = [
     label: "languages",
     tint: "lav-l",
     keys: [
-      ["Java", "Capgemini (Spring Boot APIs + Java 17 test suites), Netflix Pathways microservices, Workday's Java-based language"],
+      [
+        "Java",
+        "Capgemini (Spring Boot APIs + Java 17 test suites), Netflix Pathways microservices, Workday's Java-based language",
+      ],
       ["TypeScript", "TrackerMax, PharmaMind, HillTally"],
       ["JavaScript", "BIRT form logic at Workday, Word Cloud, the memory game"],
       ["Python", "Scripting and NJIT's AI / machine learning coursework"],
@@ -203,10 +219,19 @@ export const TOOLBOX = [
     label: "frameworks",
     tint: "pink-l",
     keys: [
-      ["Spring Boot", "Knowledge-transfer API at Capgemini, microservices at Netflix Pathways"],
-      ["React", "Capgemini knowledge-transfer tool, TrackerMax, PharmaMind, Word Cloud"],
+      [
+        "Spring Boot",
+        "Knowledge-transfer API at Capgemini, microservices at Netflix Pathways",
+      ],
+      [
+        "React",
+        "Capgemini knowledge-transfer tool, TrackerMax, PharmaMind, Word Cloud",
+      ],
       ["Next.js", "HillTally"],
-      ["Node.js", "TrackerMax's Express 5 API, the CodePath × Workday internship"],
+      [
+        "Node.js",
+        "TrackerMax's Express 5 API, the CodePath × Workday internship",
+      ],
       ["Express", "TrackerMax's REST API"],
     ],
   },
@@ -235,11 +260,20 @@ export const TOOLBOX = [
     tint: "lav-l",
     keys: [
       ["Maven", "Builds and dependencies for the Capgemini test suites"],
-      ["Harness", "CI/CD pipeline running the automated test suites at Capgemini"],
+      [
+        "Harness",
+        "CI/CD pipeline running the automated test suites at Capgemini",
+      ],
       ["Git", "Everywhere. Branches, PRs, code review."],
       ["AWS", "Cloud integrations at Netflix Pathways"],
-      ["MCP", "Built an MCP server connecting internal tools to AI assistants at Capgemini"],
-      ["LLMs", "Upgrade reports in the dependency tool, AI-assisted dev workflows"],
+      [
+        "MCP",
+        "Built an MCP server connecting internal tools to AI assistants at Capgemini",
+      ],
+      [
+        "LLMs",
+        "Upgrade reports in the dependency tool, AI-assisted dev workflows",
+      ],
     ],
   },
 ];
