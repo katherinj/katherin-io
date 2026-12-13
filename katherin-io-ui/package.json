@@ -6,7 +6,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "dev": "vite",
     "start": "vite",
     "predeploy": "npm run build",
