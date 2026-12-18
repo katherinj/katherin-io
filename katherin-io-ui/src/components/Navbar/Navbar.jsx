@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./Navbar.css";
 
 const LINKS = [
+  ["double dat", "#double-dat"],
   ["experience", "#experience"],
   ["projects", "#projects"],
   ["in progress", "#in-progress"],

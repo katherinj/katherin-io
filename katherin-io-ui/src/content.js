@@ -24,6 +24,7 @@ export const BADGE_TOOLS = [
   "AWS",
   "Maven",
   "Git",
+  "Flutter",
 ];
 
 export const NOW = {
@@ -34,7 +35,32 @@ export const NOW = {
     "Designing MCP servers and LLM-powered tooling for AI-assisted development",
   ],
   projectsBlurb:
-    "Three apps in progress on nights & weekends: a pharmacy-tech study app, a civic transparency app, and an AI learning tracker.",
+    "Launching Double Dat, a double-dating app, on February 1, 2027. Also in progress: a pharmacy-tech study app, a civic transparency app, and an AI learning tracker.",
+};
+
+// The headline project, shown right after the intro.
+// When the app launches: update `note` and the last milestone (when + done: true).
+export const FEATURED = {
+  name: "Double Dat",
+  note: "launching February 1!",
+  site: { label: "doubledat.co", href: "https://doubledat.co/" },
+  code: "https://github.com/katherinj/doubledat",
+  image: "/doubledat.webp",
+  imageAlt:
+    "The Double Dat website: “Connections come in pairs”, a waitlist form, and the app on a phone",
+  pitch:
+    "A dating app you join with a friend. The two of you form a duo, match with another duo, and go on a double date. I’m building all of it: the iOS and Android app, the backend, and the website.",
+  points: [
+    "Matching works on all four people: you only see duos where at least one pairing fits everyone, and your friend gets 24 hours to veto a like.",
+    "Privacy is enforced in the database, with Postgres row-level security and sensitive fields kept in a private schema.",
+    "Every change runs through CI: migrations, 500+ database checks, Flutter and website tests, and a secret scan.",
+  ],
+  stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "React", "TypeScript", "GitHub Actions"],
+  milestones: [
+    { when: "live now", label: "Website", done: true },
+    { when: "open now", label: "Waitlist", done: true },
+    { when: "february 1, 2027", label: "App launch on iOS & Android", done: false },
+  ],
 };
 
 // color: one of "lav" | "pink" | "blue" | "mint"
@@ -208,7 +234,8 @@ export const TOOLBOX = [
         "Java",
         "Capgemini (Spring Boot APIs + Java 17 test suites), Netflix Pathways microservices, Workday's Java-based language",
       ],
-      ["TypeScript", "TrackerMax, PharmaMind, HillTally"],
+      ["TypeScript", "Double Dat’s website and edge functions, TrackerMax, PharmaMind, HillTally"],
+      ["Dart", "The Double Dat mobile app"],
       ["JavaScript", "BIRT form logic at Workday, Word Cloud, the memory game"],
       ["Python", "Scripting and NJIT's AI / machine learning coursework"],
       ["SQL", "Netflix Pathways services, TrackerMax, HillTally"],
@@ -227,6 +254,7 @@ export const TOOLBOX = [
         "React",
         "Capgemini knowledge-transfer tool, TrackerMax, PharmaMind, Word Cloud",
       ],
+      ["Flutter", "Double Dat, one codebase for iOS and Android"],
       ["Next.js", "HillTally"],
       [
         "Node.js",
@@ -239,7 +267,8 @@ export const TOOLBOX = [
     label: "data",
     tint: "blue-l",
     keys: [
-      ["PostgreSQL", "TrackerMax, HillTally"],
+      ["PostgreSQL", "Double Dat (matching rules + row-level security), TrackerMax, HillTally"],
+      ["Supabase", "Double Dat’s auth, database, realtime chat, and edge functions"],
       ["MySQL", "NJIT Database Design & Management"],
       ["MongoDB", "Document-store side projects"],
       ["Firebase", "PharmaMind (auth + per-field progress tracking)"],

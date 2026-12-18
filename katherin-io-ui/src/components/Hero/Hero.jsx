@@ -110,7 +110,7 @@ export default function Hero() {
           <div>
             <small>current projects</small>
             <p className="now-blurb">{NOW.projectsBlurb}</p>
-            <a className="chip" href="#in-progress" style={{ "--c": "var(--pink)" }}>
+            <a className="chip" href="#double-dat" style={{ "--c": "var(--pink)" }}>
               learn more ↓
             </a>
           </div>
