@@ -1,0 +1,127 @@
+.featured {
+  background: var(--pink-l);
+  border-top: var(--line);
+  border-bottom: var(--line);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.featured .s-head .hand {
+  color: var(--ink);
+}
+
+.feat-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* big browser window; the chrome bar is shared with the project cards */
+.feat-win {
+  --c: var(--pink);
+  display: block;
+  text-decoration: none;
+  border: var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(-1.2deg);
+  transition: transform 0.25s;
+}
+.feat-win:hover {
+  transform: rotate(0) translateY(-4px);
+}
+.feat-win img {
+  width: 100%;
+  height: auto;
+}
+
+.feat-pitch {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.feat-points {
+  list-style: none;
+  margin: 1.1rem 0;
+}
+.feat-points li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.feat-points li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--lav);
+}
+.feat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+/* website live → waitlist open → app launch */
+.feat-track {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 3.25rem;
+  border: var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+.feat-track li {
+  padding: 1rem 1.4rem;
+}
+.feat-track li + li {
+  border-left: 2px dashed var(--dash);
+}
+.feat-track li:last-child {
+  background: var(--lav);
+  color: var(--ink-fixed);
+}
+.feat-track small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.feat-track .is-done small::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--mint);
+}
+.feat-track b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 920px) {
+  .feat-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+@media (max-width: 560px) {
+  .feat-track {
+    grid-template-columns: 1fr;
+  }
+  .feat-track li + li {
+    border-left: 0;
+    border-top: 2px dashed var(--dash);
+  }
+}
